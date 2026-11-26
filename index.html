@@ -1,0 +1,247 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Workzen | Global Work Marketplace</title>
+<style>
+:root{--green:#13a878;--dark:#102c27;--bg:#f5f8f7;--muted:#71817c;--white:#fff}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,Arial,sans-serif;background:var(--bg);color:#18332d}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer}
+header{background:white;border-bottom:1px solid #e5eeea;position:sticky;top:0;z-index:5}
+.nav{max-width:1150px;margin:auto;padding:15px 22px;display:flex;align-items:center;justify-content:space-between;gap:15px}
+.logo{font-size:25px;font-weight:900;color:var(--green);letter-spacing:-1px}
+nav{display:flex;gap:7px;flex-wrap:wrap}
+nav button,.secondary{border:0;background:transparent;padding:10px 13px;border-radius:9px;color:#435750}
+nav button.active,nav button:hover{background:#e9f7f1;color:#07865e}
+.primary{background:var(--green);color:white;border:0;padding:11px 17px;border-radius:9px;font-weight:700}
+.primary:hover{background:#0c9167}
+.container{max-width:1100px;margin:30px auto;padding:0 20px}
+.hero{background:linear-gradient(120deg,#103d32,#147e60);color:white;padding:55px 35px;border-radius:20px;display:grid;grid-template-columns:1.5fr 1fr;gap:20px;align-items:center}
+.hero h1{font-size:clamp(32px,5vw,52px);line-height:1.08;margin:12px 0}
+.hero p{color:#d6eee4;line-height:1.7}
+.hero .tag{color:#a9f0d2;font-weight:700}
+.hero-art{font-size:100px;text-align:center}
+.search{display:flex;gap:10px;margin-top:23px;max-width:570px}
+.search input{flex:1;min-width:0}
+input,textarea,select{width:100%;padding:12px;border:1px solid #dce7e2;border-radius:9px;background:white;color:#18332d}
+textarea{min-height:100px;resize:vertical}
+.section-title{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:32px 0 17px}
+.section-title h2{margin:0;font-size:23px}
+.muted{color:var(--muted);font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{background:white;border:1px solid #e5eeea;border-radius:14px;padding:19px}
+.job h3{margin:10px 0 6px}
+.job .price{color:#07865e;font-weight:800;font-size:19px}
+.pill{display:inline-block;background:#eaf7f1;color:#087b59;padding:5px 9px;border-radius:30px;font-size:12px;font-weight:700}
+.job button{margin-top:15px;width:100%}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:20px}
+.stat strong{display:block;font-size:25px;color:var(--green);margin-top:7px}
+.page{display:none}
+.page.active{display:block}
+.form-card{max-width:650px;margin:auto}
+.form-card h2{margin-top:0}
+.form-card form{display:grid;gap:13px}
+label{font-size:13px;font-weight:700;display:block;margin-bottom:6px}
+.profile-layout{display:grid;grid-template-columns:220px 1fr;gap:18px}
+.profile-menu{display:flex;flex-direction:column;gap:7px}
+.profile-menu button{text-align:left;padding:12px;border:0;background:white;border-radius:9px;color:#435750}
+.profile-menu button.active{background:#e7f6ef;color:#087b59;font-weight:700}
+.profile-panel{display:none}
+.profile-panel.active{display:block}
+.balance{background:linear-gradient(120deg,#103d32,#168363);color:white;border-radius:14px;padding:24px}
+.balance strong{font-size:34px;display:block;margin-top:10px}
+table{width:100%;border-collapse:collapse;background:white}
+td,th{text-align:left;padding:13px;border-bottom:1px solid #edf1ef;font-size:14px}
+.notice{padding:13px;background:#fff8e7;border:1px solid #f3e5b9;border-radius:10px;color:#735c20;font-size:13px;line-height:1.6}
+footer{text-align:center;color:var(--muted);padding:35px 15px;font-size:13px}
+.empty{padding:25px;text-align:center;color:var(--muted)}
+@media(max-width:760px){
+ .hero{grid-template-columns:1fr;padding:35px 22px}
+ .hero-art{display:none}.grid{grid-template-columns:1fr}
+ .stats{grid-template-columns:1fr}
+ .profile-layout{grid-template-columns:1fr}
+ .profile-menu{display:grid;grid-template-columns:repeat(2,1fr)}
+ .nav{align-items:flex-start;flex-direction:column}
+ nav{width:100%}
+ nav button{padding:8px}
+ .search{flex-direction:column}
+}
+</style>
+</head>
+<body>
+<header>
+ <div class="nav">
+  <div class="logo">WORKZEN</div>
+  <nav>
+   <button class="active" onclick="showPage('home',this)">Home</button>
+   <button onclick="showPage('jobs',this)">Find Jobs</button>
+   <button onclick="showPage('post',this)">Post a Job</button>
+   <button onclick="showPage('ai',this)">AI Assistant</button>
+   <button onclick="showPage('profile',this)">Profile</button>
+  </nav>
+ </div>
+</header>
+
+<main class="container">
+<section id="home" class="page active">
+ <div class="hero">
+  <div>
+   <div class="tag">THE GLOBAL WORK MARKETPLACE</div>
+   <h1>Work Globally.<br>Earn Fairly.</h1>
+   <p>Discover opportunities, share your skills and connect with clients around the world. Your next opportunity starts here.</p>
+   <div class="search">
+    <input id="heroSearch" placeholder="Search jobs or skills...">
+    <button class="primary" onclick="searchJobs()">Find Work</button>
+   </div>
+  </div>
+  <div class="hero-art">🌍💼</div>
+ </div>
+ <div class="stats">
+  <div class="card stat">Platform vision<strong>Global</strong></div>
+  <div class="card stat">Starting service fee<strong>5%</strong></div>
+  <div class="card stat">Smart matching<strong>AI powered</strong></div>
+ </div>
+ <div class="section-title"><h2>Featured Opportunities</h2><button class="secondary" onclick="showPage('jobs')">View all →</button></div>
+ <div id="featuredJobs" class="grid"></div>
+</section>
+
+<section id="jobs" class="page">
+ <div class="section-title"><div><h2>Find Work</h2><p class="muted">Explore available opportunities.</p></div></div>
+ <input id="jobSearch" placeholder="Search by title, skill or category..." oninput="renderJobs()">
+ <div id="allJobs" class="grid" style="margin-top:18px"></div>
+</section>
+
+<section id="post" class="page">
+ <div class="card form-card">
+  <h2>Post a Job</h2>
+  <p class="muted">Tell workers what you need done.</p>
+  <form id="postForm">
+   <div><label>Job title</label><input id="jobTitle" required placeholder="e.g. Data entry assistant"></div>
+   <div><label>Category</label>
+    <select id="jobCategory"><option>Data Entry</option><option>Writing</option><option>Design</option><option>Translation</option><option>Programming</option><option>Research</option><option>Other</option></select>
+   </div>
+   <div><label>Job description</label><textarea id="jobDescription" required placeholder="Describe the work and requirements..."></textarea></div>
+   <div><label>Budget (USD)</label><input id="jobBudget" type="number" min="1" step="0.01" required placeholder="e.g. 25"></div>
+   <div><label>Deadline</label><input id="jobDeadline" type="date"></div>
+   <button class="primary">Preview and Post Demo Job</button>
+  </form>
+  <p class="muted">Demo only: jobs are saved in this browser, not yet published to a global database.</p>
+ </div>
+</section>
+
+<section id="ai" class="page">
+ <div class="card">
+  <span class="pill">WORKZEN AI</span>
+  <h2>AI Job Assistant</h2>
+  <p>Tell us your skills and Workzen will show matching opportunities from the demo job list.</p>
+  <label>Your skills</label>
+  <input id="skills" placeholder="e.g. data entry, writing, Excel">
+  <button class="primary" style="margin-top:12px" onclick="recommendJobs()">Find Matching Jobs</button>
+  <div id="aiResults" style="margin-top:20px"></div>
+  <div class="notice" style="margin-top:20px">This is an initial matching demonstration, not a live AI service. Real AI recommendations and external job discovery will be connected later through authorized data sources and an AI API.</div>
+ </div>
+</section>
+
+<section id="profile" class="page">
+ <div class="section-title"><div><h2>My Profile</h2><p class="muted">Manage your account and earnings.</p></div></div>
+ <div class="profile-layout">
+  <div class="profile-menu card">
+   <button class="active" onclick="profileTab('overview',this)">👤 Overview</button>
+   <button onclick="profileTab('wallet',this)">💰 Wallet</button>
+   <button onclick="profileTab('withdraw',this)">↗ Withdraw</button>
+   <button onclick="profileTab('history',this)">📜 History</button>
+   <button onclick="profileTab('settings',this)">⚙ Settings</button>
+  </div>
+  <div>
+   <div id="overview" class="profile-panel active card">
+    <h2>Welcome to Workzen</h2>
+    <p class="muted">Your account dashboard.</p>
+    <p><strong>Account:</strong> Demo user</p>
+    <p><strong>Membership:</strong> Free</p>
+    <button class="primary" onclick="profileTab('wallet')">View Wallet</button>
+   </div>
+   <div id="wallet" class="profile-panel">
+    <div class="balance">Demo Wallet Balance<strong id="balance">$0.00</strong><small>Not real money. Demo balance only.</small></div>
+    <div class="card" style="margin-top:14px"><p>Available for withdrawal</p><strong id="available">$0.00</strong></div>
+   </div>
+   <div id="withdraw" class="profile-panel card">
+    <h2>Withdraw Funds</h2>
+    <div class="notice">Withdrawals are not active in this demo. Real payments require a verified payment provider and backend.</div>
+    <form id="withdrawForm" style="margin-top:15px;display:grid;gap:12px">
+     <div><label>Amount (USD)</label><input type="number" min="1" step="0.01" required placeholder="Amount"></div>
+     <div><label>Payment method</label><select><option>Choose method</option><option>Bank Transfer</option><option>Payoneer</option><option>Other supported method</option></select></div>
+     <button class="primary">Demo Request (not processed)</button>
+    </form>
+   </div>
+   <div id="history" class="profile-panel card">
+    <h2>Transaction History</h2>
+    <div id="historyList" class="empty">No transactions yet.</div>
+   </div>
+   <div id="settings" class="profile-panel card">
+    <h2>Profile Settings</h2>
+    <label>Display name</label><input id="displayName" value="Workzen User">
+    <label style="margin-top:12px">Email</label><input type="email" placeholder="Your email address">
+    <button class="primary" style="margin-top:14px" onclick="alert('Demo only. Real account settings require login and database.')">Save Demo Settings</button>
+   </div>
+  </div>
+ </div>
+</section>
+</main>
+
+<footer>© 2026 Workzen · Work Globally. Earn Fairly.<br>Global opportunities, built with trust.</footer>
+
+<script>
+const starterJobs=[
+ {id:1,title:"Data Entry Assistant",category:"Data Entry",description:"Enter and organize information in a spreadsheet. Accuracy is important.",budget:25},
+ {id:2,title:"English Content Proofreading",category:"Writing",description:"Review a short document for grammar and clarity.",budget:18},
+ {id:3,title:"Social Media Graphic Design",category:"Design",description:"Create simple social media graphics for a small business.",budget:40},
+ {id:4,title:"Translate a Short Document",category:"Translation",description:"Translate a short document into your preferred language.",budget:20},
+ {id:5,title:"Online Research Assistant",category:"Research",description:"Collect publicly available information and organize findings.",budget:30},
+ {id:6,title:"Website HTML Fixes",category:"Programming",description:"Help fix small HTML and CSS issues on a website.",budget:50}
+];
+function getJobs(){try{return JSON.parse(localStorage.getItem("workzenJobs"))||starterJobs}catch(e){return starterJobs}}
+function saveJobs(j){localStorage.setItem("workzenJobs",JSON.stringify(j))}
+function showPage(id,btn){
+ document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+ document.getElementById(id).classList.add("active");
+ document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));
+ if(btn)btn.classList.add("active");
+ if(id==="jobs")renderJobs();
+ window.scrollTo(0,0);
+}
+function jobCard(j){return `<article class="card job"><span class="pill">${escapeHTML(j.category)}</span><h3>${escapeHTML(j.title)}</h3><p class="muted">${escapeHTML(j.description)}</p><div class="price">$${Number(j.budget).toFixed(2)}</div><p class="muted">Budget · Demo listing</p><button class="primary" onclick="applyJob(${Number(j.id)})">View Opportunity</button></article>`}
+function escapeHTML(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function renderJobs(){
+ const q=(document.getElementById("jobSearch")?.value||"").toLowerCase();
+ const jobs=getJobs().filter(j=>(j.title+" "+j.category+" "+j.description).toLowerCase().includes(q));
+ document.getElementById("allJobs").innerHTML=jobs.length?jobs.map(jobCard).join(""):'<div class="card empty">No matching jobs found.</div>';
+ document.getElementById("featuredJobs").innerHTML=getJobs().slice(0,3).map(jobCard).join("");
+}
+function searchJobs(){document.getElementById("jobSearch").value=document.getElementById("heroSearch").value;showPage("jobs");renderJobs()}
+function applyJob(id){alert("Demo opportunity #"+id+". Applications will be enabled after accounts and database are connected.")}
+document.getElementById("postForm").addEventListener("submit",e=>{
+ e.preventDefault();
+ const jobs=getJobs();
+ jobs.unshift({id:Date.now(),title:jobTitle.value,category:jobCategory.value,description:jobDescription.value,budget:Number(jobBudget.value)});
+ saveJobs(jobs);e.target.reset();alert("Your demo job has been added on this browser.");showPage("jobs");renderJobs();
+});
+function recommendJobs(){
+ const terms=document.getElementById("skills").value.toLowerCase().split(/[,\s]+/).filter(Boolean);
+ const matches=getJobs().map(j=>({job:j,score:terms.filter(t=>(j.title+" "+j.category+" "+j.description).toLowerCase().includes(t)).length})).filter(x=>x.score>0).sort((a,b)=>b.score-a.score);
+ document.getElementById("aiResults").innerHTML=matches.length?matches.map(x=>jobCard(x.job)).join(""):'<div class="empty">No matching demo jobs yet. Try skills such as data entry, writing, design or research.</div>';
+}
+function profileTab(id,btn){
+ document.querySelectorAll(".profile-panel").forEach(p=>p.classList.remove("active"));
+ document.getElementById(id).classList.add("active");
+ document.querySelectorAll(".profile-menu button").forEach(b=>b.classList.remove("active"));
+ if(btn)btn.classList.add("active");
+}
+document.getElementById("withdrawForm").addEventListener("submit",e=>{e.preventDefault();alert("Demo only: no withdrawal has been submitted and no money has moved.")});
+renderJobs();
+</script>
+</body>
+</html>
