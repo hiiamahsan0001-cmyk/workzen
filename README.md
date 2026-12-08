@@ -1,2 +1,2 @@
 # workzen
-Global AI Powered Work and Earning Marketplace
+Global Work and Earning Marketplace
